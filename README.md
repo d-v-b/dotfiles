@@ -37,8 +37,6 @@ entry and its ssh guard when Rex.app is installed (macOS; part of `just setup`).
 The zsh config is shared across machines. Host-only settings that are safe
 to publish go in `zsh/hosts/<host>.zsh`; secrets and one-offs go in
 `~/.zshrc.local`, which is sourced after the host file if present and not tracked here.
-The old per-host files (`.zshrc.osx`, `.zshrc.janelia_cluster`, ...) are
-full copies kept only for machines still symlinking them.
 
 Homebrew packages the zshrc expects (all optional — it degrades gracefully):
 `starship zsh-autosuggestions zsh-syntax-highlighting zsh-completions fzf atuin`

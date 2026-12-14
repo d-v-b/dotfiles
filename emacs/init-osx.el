@@ -14,7 +14,7 @@
 ;; dirs must be added explicitly (exec-path-from-shell then imports the rest).
 (my/add-exec-dir "/opt/homebrew/bin")   ; Homebrew, Apple Silicon
 (my/add-exec-dir "/usr/local/bin")      ; Homebrew, Intel
-(my/add-exec-dir "/opt/local/bin")      ; MacPorts (matches ~/.zshrc.osx)
+(my/add-exec-dir "/opt/local/bin")      ; MacPorts
 
 (provide 'init-osx)
 ;;; init-osx.el ends here
