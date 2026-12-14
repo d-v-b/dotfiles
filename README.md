@@ -19,18 +19,26 @@ at runtime (brew vs apt paths, GNU vs BSD `ls`), `just deps` dispatches on
 OS, emacs splits via `init-osx.el`/`init-linux.el`, and machine-local or
 secret config lives in untracked `~/.zshrc.local` / `~/.gitconfig.local`.
 
+`agents/AGENTS.md` is the one instruction file for coding agents; it is
+linked as `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` (not `~/AGENTS.md`:
+Claude Code would load that too, duplicating the text under `~`).
+`git/ignore` is the global gitignore. `just rex` installs Rex's terminfo
+entry and its ssh guard when Rex.app is installed (macOS; part of `just setup`).
+
 ## zsh
 
 | file | runs for | contains |
 |---|---|---|
 | `zsh/.zshenv` | every zsh, incl. scripts | XDG dirs, `EDITOR` — nothing else |
-| `zsh/.zprofile` | login shells | PATH (Homebrew, cargo, Ghostty). PATH goes here, not `.zshenv`, because macOS `path_helper` reorders anything set earlier |
+| `zsh/.zprofile` | login shells | PATH (Homebrew, cargo, Ghostty, Rex). PATH goes here, not `.zshenv`, because macOS `path_helper` reorders anything set earlier |
 | `zsh/.zshrc` | interactive shells | options, history, completion, keybinds, fzf/atuin/autosuggestions/starship/syntax-highlighting |
+| `zsh/hosts/<host>.zsh` | interactive shells, on that host | tracked host-only settings, see [zsh/hosts](zsh/hosts/README.md) |
 
-The zsh config is shared across machines. Machine-specific things (conda,
-nvm, cluster modules) go in `~/.zshrc.local`, which is sourced if present
-and not tracked here. The old per-host files (`.zshrc.osx`,
-`.zshrc.janelia_cluster`, ...) are kept for machines still symlinking them.
+The zsh config is shared across machines. Host-only settings that are safe
+to publish go in `zsh/hosts/<host>.zsh`; secrets and one-offs go in
+`~/.zshrc.local`, which is sourced after the host file if present and not tracked here.
+The old per-host files (`.zshrc.osx`, `.zshrc.janelia_cluster`, ...) are
+full copies kept only for machines still symlinking them.
 
 Homebrew packages the zshrc expects (all optional — it degrades gracefully):
 `starship zsh-autosuggestions zsh-syntax-highlighting zsh-completions fzf atuin`
