@@ -16,5 +16,11 @@ unset _brew
 [[ -d /Applications/Ghostty.app/Contents/MacOS ]] &&
   path+=(/Applications/Ghostty.app/Contents/MacOS)
 
+# Rex CLI. Rex terminals put it on PATH themselves; this covers ssh logins
+# and other terminals, which talk to the same per-user server socket.
+_rex='/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS'
+[[ -x $_rex/rex ]] && path+=("$_rex")
+unset _rex
+
 path=($HOME/.local/bin $path)
 export PATH
