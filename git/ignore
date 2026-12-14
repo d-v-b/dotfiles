@@ -1,0 +1,7 @@
+# Global gitignore, linked to ~/.config/git/ignore (git reads it by default).
+# Only OS/editor/tool droppings; project patterns belong in each repo.
+.DS_Store
+*~
+\#*\#
+.\#*
+**/.claude/settings.local.json
