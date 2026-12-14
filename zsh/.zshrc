@@ -1,5 +1,5 @@
-# ~/.zshrc — interactive shells. Shared across machines; anything
-# machine-specific (conda, nvm, cluster modules, ...) goes in ~/.zshrc.local.
+# ~/.zshrc — interactive shells. Shared across machines;
+# machine-specific settings go in zsh/hosts/<host>.zsh (tracked) or ~/.zshrc.local (secrets).
 #
 # Startup profiling: uncomment this line and `zprof` at the bottom.
 # zmodload zsh/zprof
@@ -95,6 +95,12 @@ fi
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
 # --- machine-specific overrides --------------------------------------------
+# Tracked per-host file (zsh/hosts/<host>.zsh, next to this file's real path),
+# then the untracked ~/.zshrc.local for secrets and one-offs.
+# (sourced at top level so plain `typeset` assignments in it stay global)
+_hostrc="${${(%):-%x}:A:h}/hosts/${DOTFILES_HOST:-${(L)HOST%%.*}}.zsh"
+[[ -r $_hostrc ]] && source "$_hostrc"
+unset _hostrc
 [[ -r $HOME/.zshrc.local ]] && source "$HOME/.zshrc.local"
 
 # syntax highlighting must be sourced after everything that defines widgets
